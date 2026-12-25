@@ -131,7 +131,7 @@
 				const blob = new Blob([JSON.stringify({ version: 1, ratings }, null, 2) + '\n'], { type: 'application/json' });
 				const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'ratings.json' });
 				a.click();
-				URL.revokeObjectURL(a.href);
+				setTimeout(() => URL.revokeObjectURL(a.href), 10000); // revoking at once can cancel Safari's download
 			}
 
 			$('yes').onclick = () => answer(true);

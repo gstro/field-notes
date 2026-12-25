@@ -86,7 +86,7 @@ These are memory passes or exports — nothing in the codebase can generate them
 |---|---|---|
 | Export card statements, Oct 2025 – Jun 2026, as CSV | D20 spend data, the `/data` spend section — "the only genuinely unresolved M0 pull" | `implementation-plan.md:35` |
 | Retroactive Google Maps routing for per-leg mileage | `legs.json`, the M4 leg ledger (Takeout bounds search windows, not distances) | `implementation-plan.md:34` |
-| Would-return ratings, ~787 recommendations | M6 superlatives page — `rating` is empty dataset-wide | `implementation-plan.md:140` |
+| Would-return ratings, 787 recommendations (775 distinct venues) | M6 superlatives page — `rating` is empty dataset-wide. Tool: `node tools/rate/serve.ts`, open the printed LAN URL on your phone, then `node tools/rate/import.ts ratings.json` | `implementation-plan.md:140` |
 | Trip-2 attendance reconstruction from memory + photos + calendar/ticket emails (D21) | Moves trip-2 statuses off provisional | `implementation-plan.md:28,69` |
 | Fingerprint scoring session, all 18 cities in one sitting (D12) | Calibration drift across sessions would corrupt the overlay comparisons | `decision-log.md:95,221` (O4) |
 | Whole-city qualitative fields: `vibeWord`, `fingerprint`, `favorites`, `fieldNotes`, `wouldILiveHere` | Currently empty/null across every city | `implementation-plan.md:7` |

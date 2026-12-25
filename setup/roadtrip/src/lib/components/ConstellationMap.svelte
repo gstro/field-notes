@@ -1,6 +1,6 @@
 <script lang="ts">
-	import cityIndex from '$lib/data/cityIndex.json';
-	import trips from '$lib/data/trips.json';
+	import cityIndex from '#lib/data/cityIndex.json';
+	import trips from '#lib/data/trips.json';
 
 	// Equirectangular-ish projection tuned for the lower 48 corridor
 	const px = (lng: number) => ((lng + 125) / 53) * 920 + 40;

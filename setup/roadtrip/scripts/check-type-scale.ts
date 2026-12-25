@@ -3,7 +3,7 @@
 //   1. sets a px font-size below the D31 floor (10px), or
 //   2. hard-codes a px font-size that a --text-* token in tokens.css already
 //      covers (so the next scale change stays a one-line edit).
-// px sizes with no matching token (e.g. 12.5px) are allowed until a token
+// px sizes with no matching token (e.g. 15.5px) are allowed until a token
 // exists for them. rem/clamp() display sizes are out of scope.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';

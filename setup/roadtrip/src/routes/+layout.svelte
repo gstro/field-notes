@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '$lib/tokens.css';
+	import '#lib/tokens.css';
 	let { children } = $props();
 </script>
 

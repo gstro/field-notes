@@ -332,7 +332,7 @@
       "estCost": "$3-8",
       "bestTimeOfDay": "Afternoon",
       "durationMin": 30,
-      "district": "Forest Hill",
+      "district": null,
       "rating": null,
       "note": "Laid-back Northside neighborhood coffeehouse that doubles as an ice-cream shop -- a quieter, more residential counterpoint to the Fan/Carytown coffee crawl.",
       "verifiedOpen": null

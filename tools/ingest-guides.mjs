@@ -261,7 +261,7 @@ function parseDurationMin(duration) {
 // raw guide value is never read here — M5f found 6 of 22 hand-checked DC
 // neighbourhoods wrong, so an unreviewed value is exactly what D19 exists to
 // keep off the page. Keyed `${guideSlug}/${recId}`; only `confirmed` and
-// `corrected` verdicts carry a value. See design/m41-district-review.md.
+// `corrected` verdicts carry a value, and it waits while `noteConflict` is set. See design/m41-district-review.md.
 const DISTRICT_REVIEW = JSON.parse(readFileSync(join(ROOT, 'data/district-review.json'), 'utf8')).reviews;
 const DISTRICT_VERDICTS = new Set(['confirmed', 'corrected', 'not-a-district', 'unverified']);
 
@@ -278,7 +278,9 @@ function reviewedDistrict(rec, guide) {
 		throw new Error(`district-review.json: ${key} verdict "${review.verdict}" disagrees with value ${JSON.stringify(review.value)}`);
 	}
 	if (!review.evidence) throw new Error(`district-review.json: ${key} has no evidence`);
-	return carries ? review.value : null;
+	// While the note still names the wrong place, the two would contradict each other on
+	// the page. Clearing `noteConflict` once the note is settled brings the value back.
+	return carries && !review.noteConflict ? review.value : null;
 }
 
 function transformRecommendation(rec, guide) {

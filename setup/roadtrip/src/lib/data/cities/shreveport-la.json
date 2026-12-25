@@ -922,7 +922,7 @@
       "estCost": "Free",
       "bestTimeOfDay": "Anytime",
       "durationMin": 30,
-      "district": "Downtown",
+      "district": null,
       "rating": null,
       "note": "A statue honoring Huddie 'Lead Belly' Ledbetter stands across from the courthouse; the surrounding neighborhood -- once St. Paul's Bottoms, the red-light district where he developed his style on Fannin Street -- is now renamed Ledbetter Heights in his honor. This guide's proposed anchor for the trip's business-district-erasure thread; see analyticalThread for the caveat on how cleanly it fits.",
       "verifiedOpen": null
@@ -1044,7 +1044,7 @@
       "estCost": "$5-15 cover, varies",
       "bestTimeOfDay": "Night",
       "durationMin": 180,
-      "district": "Highland",
+      "district": null,
       "rating": null,
       "note": "A live-music pub in the Red River District near the casinos -- again, a general live-music bar rather than a confirmed punk/hardcore booking room; included for balance since dedicated DIY infrastructure could not be confirmed in this city (see honest gap below).",
       "verifiedOpen": null

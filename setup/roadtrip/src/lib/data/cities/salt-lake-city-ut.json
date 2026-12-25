@@ -374,7 +374,7 @@
       "estCost": "$4–8",
       "bestTimeOfDay": "Morning",
       "durationMin": 30,
-      "district": "Maven District",
+      "district": null,
       "rating": null,
       "note": "Third-wave espresso and pour-over pairing with fresh pastries in an atmospheric downtown space.",
       "verifiedOpen": null
@@ -489,7 +489,7 @@
       "estCost": "$4–12",
       "bestTimeOfDay": "Morning",
       "durationMin": 30,
-      "district": "Central City",
+      "district": null,
       "rating": null,
       "note": "A decades-old Sugar House institution -- handcrafted cakes, cookies, and eclairs, the kind of place locals order birthday cakes from generation after generation.",
       "verifiedOpen": null
@@ -1052,7 +1052,7 @@
       "estCost": "$15–35",
       "bestTimeOfDay": "Night",
       "durationMin": 180,
-      "district": "The Gateway",
+      "district": null,
       "rating": null,
       "note": "A larger historic concert hall near the old Rio Grande railroad depot, booking rock, metal, and hardcore-adjacent touring acts alongside bigger indie names.",
       "verifiedOpen": null

@@ -2,7 +2,7 @@
 
 Per-milestone doc. Closes the `district` half of the deferral [D28](decision-log.md#d28-four-of-the-unmapped-guide-fields-added-the-rest-stay-out) left open: *"Revisit once neighbourhood accuracy has a review pass, the way M5f gave DC's citations one."* This is that pass. `address` stays deferred ([D33](decision-log.md#d33-district-renders-only-through-a-review-manifest-address-stays-out)).
 
-**451 guide `district` values reviewed. 284 now render; 167 render nothing.** Every rendered value cites a named source. No raw guide value reaches the page. The strength of that source varies, and the evidence line says what it was: a handful rest on one listing, or were placed by address.
+**451 guide `district` values reviewed. 284 have a value a source backs; 269 render now, and 15 wait until their note stops contradicting them. 167 have no value.** Every rendered value cites a named source. No raw guide value reaches the page. The strength of that source varies, and the evidence line says what it was: a handful rest on one listing, or were placed by address.
 
 451 is every non-null guide `district` in the corpus, New Orleans included. The "552" in D28 and the old manual-steps row counted recs with the key present, nulls included, across M3's 14 cities. Nothing was skipped: the ingest guard fails on any guide value without a review, and it passes.
 
@@ -22,8 +22,8 @@ The other 336 of the 787 recommendations had no guide `district` to review and s
   - a `verdict`
   - the `value`
   - one line of `evidence` naming the source checked
-  - an optional `noteConflict`
-- **`tools/ingest-guides.mjs`** carries `value` into `Recommendation.district` only for `confirmed` and `corrected`. It never reads the guide's own `district`. It fails the ingest when:
+  - an optional `noteConflict`, which holds the value back until the note is settled
+- **`tools/ingest-guides.mjs`** carries `value` into `Recommendation.district` only for `confirmed` and `corrected`, and not while `noteConflict` is set. It never reads the guide's own `district`. It fails the ingest when:
   - a guide rec has a district but no review;
   - a verdict and its value disagree;
   - an entry has no evidence.
@@ -78,6 +78,8 @@ These values carry nothing *unless the reviewer independently placed the venue i
 Rendering the true location is correct under D19. Whether those recs belong on those pages at all is a separate question, flagged below and not acted on. (Videri Chocolate, a Raleigh maker listed as an Atlanta one, renders no district: it's a gifts pick bought at local shops. Its note conflict stands.)
 
 ## ⚠️ 21 notes contradict the true location — flagged, not fixed
+
+15 of the 21 have a district value. Showing it would print "Lower Garden District" above a note calling HiVolt the Bywater's coffee anchor, so the ingest holds it back. Settle the note, delete its `noteConflict` in the manifest and re-ingest, and the district appears.
 
 In M5f, a note whose rationale rested on a wrong location was a reason to exclude the rec. This chunk only reviewed the neighbourhood field, so it records each conflict in the manifest (`noteConflict`) and leaves the notes alone. Rewriting them, or excluding recs, would change recommendation content. That is the same class of call as M5f's four exclusions, so it's left for the user. The strongest:
 
@@ -134,7 +136,7 @@ The fix makes the documented gate true, rather than rewriting four docs to say i
 ## Deferred
 
 - **`address`** stays out (D33). It's a more perishable claim than neighbourhood: venues move, and several did in this very sample.
-- Retrying the 68 unverified values.
+- Retrying the 69 unverified values (`design/manual-steps.md` §8).
 - **User's call:**
   - the 21 note conflicts and the 2 out-of-town recs, plus Videri;
   - the closures noticed in passing.

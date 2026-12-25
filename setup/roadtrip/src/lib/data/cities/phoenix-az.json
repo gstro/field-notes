@@ -427,7 +427,7 @@
       "estCost": "$4–8",
       "bestTimeOfDay": "Anytime",
       "durationMin": 45,
-      "district": "Uptown",
+      "district": null,
       "rating": null,
       "note": "Arcadia café known for its Prickly Pear Blend and Ponderosa Blend, plus a strong snacks-and-cocktails program.",
       "verifiedOpen": null

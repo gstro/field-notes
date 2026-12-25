@@ -497,7 +497,7 @@
       "estCost": "$3-8",
       "bestTimeOfDay": "Morning",
       "durationMin": 20,
-      "district": "Fondren",
+      "district": null,
       "rating": null,
       "note": "Flaky croissants, breads and cookies inside the Duling Hall complex -- pair with a Morningbell Records browse and an evening show at Duling Hall itself.",
       "verifiedOpen": null
@@ -866,7 +866,7 @@
       "estCost": "Free to walk",
       "bestTimeOfDay": "Daylight, then dinner at F. Jones Corner",
       "durationMin": 90,
-      "district": "Farish Street",
+      "district": null,
       "rating": null,
       "note": "Once nearly a third Black-owned and one of the largest self-sufficient Black business districts in the country -- blues labels, the Alamo Theatre, and Medgar Evers's NAACP office at 507 N Farish St. Now largely vacant after a 2002 redevelopment deal went dormant in 2014, but Big Apple Inn, Cathead Distillery and F. Jones Corner keep the block alive. See this guide's analytical-thread note for the full history.",
       "verifiedOpen": null
@@ -1078,7 +1078,7 @@
       "estCost": "Tours/tastings vary; gift shop free to browse",
       "bestTimeOfDay": "Afternoon",
       "durationMin": 90,
-      "district": "Downtown",
+      "district": null,
       "rating": null,
       "note": "The first legal distillery in Mississippi (founded 2010), sitting right on Farish Street. Makes Old Soul Bourbon alongside vodka and gin -- the whiskey/bourbon pick, with the added texture of being one of the surviving businesses on an otherwise largely vacant street.",
       "verifiedOpen": null
@@ -1103,7 +1103,7 @@
       "estCost": "$15-40",
       "bestTimeOfDay": "Night",
       "durationMin": 180,
-      "district": "Fondren",
+      "district": null,
       "rating": null,
       "note": "Restored school-auditorium-turned-venue with genuinely strong acoustics; part of the same Duling Ave complex as Morningbell Records and Just Vanilla Bake Shop. Books touring indie/roots/Americana more than punk specifically.",
       "verifiedOpen": null

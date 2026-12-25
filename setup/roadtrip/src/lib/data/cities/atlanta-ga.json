@@ -115,7 +115,7 @@
       "estCost": "$0-30",
       "bestTimeOfDay": "Afternoon",
       "durationMin": 45,
-      "district": "Sweet Auburn",
+      "district": null,
       "rating": null,
       "note": "Described as 'a cross between a store and a reading room,' focused on rare and classic Black publications, opened 2018 a few blocks from the Sweet Auburn corridor -- a living counterpoint to the district's erased commercial history.",
       "verifiedOpen": null
@@ -1099,7 +1099,7 @@
       "estCost": "Free entry-$10",
       "bestTimeOfDay": "Night",
       "durationMin": 120,
-      "district": "West End",
+      "district": null,
       "rating": null,
       "note": "Community bar and DIY show space inside Cabbagetown, the historic mill-village neighborhood next to Oakland Cemetery -- low-key and community-run rather than a booking-agency room.",
       "verifiedOpen": null

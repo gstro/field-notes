@@ -421,7 +421,7 @@
       "estCost": "$5–8",
       "bestTimeOfDay": "Morning",
       "durationMin": 30,
-      "district": "Lower Garden District",
+      "district": null,
       "rating": null,
       "note": "The Bywater's independent-spirit coffee anchor, a neighborhood mainstay for coffee-with-food.",
       "verifiedOpen": null
@@ -1123,7 +1123,7 @@
       "estCost": "$15–20",
       "bestTimeOfDay": "Night",
       "durationMin": 180,
-      "district": "Baton Rouge",
+      "district": null,
       "rating": null,
       "note": "Hosts touring hardcore/metal DIY bills, often presented by Louisiana Hardcore; the city's DIY show calendar and booking collective (Belly Up) live at noladiy.org alongside the Free Store.",
       "verifiedOpen": null

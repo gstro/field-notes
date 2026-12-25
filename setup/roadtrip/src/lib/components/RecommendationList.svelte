@@ -86,7 +86,7 @@
 	}
 	.name {
 		font-weight: 500;
-		font-size: 15px;
+		font-size: var(--text-md);
 	}
 	.status {
 		font-family: var(--font-mono);

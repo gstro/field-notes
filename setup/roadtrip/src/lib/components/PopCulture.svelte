@@ -47,7 +47,7 @@
 		font-weight: 500;
 	}
 	.note {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--muted);
 	}
 	.correction {

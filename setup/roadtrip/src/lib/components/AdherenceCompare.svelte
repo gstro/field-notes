@@ -121,7 +121,7 @@
 		margin-bottom: 0.65rem;
 	}
 	.city {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--cream);
 	}
 	.bars {

@@ -81,7 +81,7 @@
 		gap: 0.7rem;
 	}
 	.label {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--cream);
 	}
 	.track {

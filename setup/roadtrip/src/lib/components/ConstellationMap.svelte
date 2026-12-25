@@ -25,32 +25,43 @@
 		role === 'home' ? 11 : Math.min(4 + 2 * Math.sqrt(Math.max(nights, 1)), 20);
 </script>
 
-<svg
-	viewBox="0 0 1000 600"
-	role="img"
-	aria-label="Route map: dot size shows nights per city; gold line is the western trip, orange the southern corridor, dashed the New Orleans spur."
+<!-- Phones: the map keeps a desktop-like width and pans sideways, so labels
+     stay at a legible size instead of shrinking with the viewport. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (scrollable regions must be keyboard-reachable) -->
+<div
+	class="pan"
+	tabindex="0"
+	role="region"
+	aria-label="Route map (scrolls sideways on small screens)"
 >
-	<path class="route west" d={westPath} />
-	<path class="route nola" d={nolaPath} />
-	<path class="route south" d={southPath} />
-	{#each cityIndex as c}
-		<circle
-			class="dot"
-			class:anchor={c.role === 'anchor'}
-			class:home={c.role === 'home'}
-			cx={px(c.coords.lng)}
-			cy={py(c.coords.lat)}
-			r={r(c.nights, c.role)}
-		/>
-		<text
-			class="label"
-			class:major={c.role != null}
-			x={px(c.coords.lng) + (c.label?.dx ?? 12)}
-			y={py(c.coords.lat) + (c.label?.dy ?? -8)}
-			text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
-		>
-	{/each}
-</svg>
+	<svg
+		viewBox="0 0 1000 600"
+		role="img"
+		aria-label="Route map: dot size shows nights per city; gold line is the western trip, orange the southern corridor, dashed the New Orleans spur."
+	>
+		<path class="route west" d={westPath} />
+		<path class="route nola" d={nolaPath} />
+		<path class="route south" d={southPath} />
+		{#each cityIndex as c}
+			<circle
+				class="dot"
+				class:anchor={c.role === 'anchor'}
+				class:home={c.role === 'home'}
+				cx={px(c.coords.lng)}
+				cy={py(c.coords.lat)}
+				r={r(c.nights, c.role)}
+			/>
+			<text
+				class="label"
+				class:major={c.role != null}
+				x={px(c.coords.lng) + (c.label?.dx ?? 12)}
+				y={py(c.coords.lat) + (c.label?.dy ?? -8)}
+				text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
+			>
+		{/each}
+	</svg>
+</div>
+<p class="pan-hint" aria-hidden="true">← swipe the map →</p>
 
 <style>
 	svg {
@@ -136,9 +147,29 @@
 		fill: var(--cream);
 		font-size: var(--text-sm);
 	}
+	.pan-hint {
+		display: none;
+	}
+	/* 900px wide: --text-sm labels (12 viewBox units) render at ~11px on screen. */
 	@media (max-width: 600px) {
-		.label {
-			font-size: var(--text-2xs);
+		.pan {
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
 		}
+		.pan svg {
+			width: 900px;
+		}
+		.pan-hint {
+			display: block;
+			margin: 0.25rem 0 0;
+			font-family: var(--font-mono);
+			font-size: var(--text-xs);
+			color: var(--muted);
+			text-align: center;
+		}
+	}
+	.pan:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 2px;
 	}
 </style>

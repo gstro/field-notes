@@ -26,8 +26,9 @@
 </script>
 
 <!-- Phones: the map keeps a desktop-like width and pans sideways, so labels
-     stay at a legible size instead of shrinking with the viewport. -->
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (scrollable regions must be keyboard-reachable) -->
+     stay at a legible size instead of shrinking with the viewport. The tabindex
+     is deliberate: a scrollable region must be keyboard-reachable. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	class="pan"
 	tabindex="0"

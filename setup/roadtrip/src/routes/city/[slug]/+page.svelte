@@ -233,7 +233,7 @@
 		margin-bottom: 0.75rem;
 	}
 	.tagline {
-		font-size: 15px;
+		font-size: var(--text-md);
 		max-width: 480px;
 		opacity: 0.9;
 	}
@@ -296,11 +296,11 @@
 		font-weight: 700;
 	}
 	.f-where {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--gold);
 	}
 	.f-note {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--muted);
 		margin-top: 0.3rem;
 	}

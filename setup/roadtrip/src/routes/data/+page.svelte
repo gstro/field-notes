@@ -300,7 +300,7 @@
 		margin-top: 7px;
 	}
 	.p-note {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		line-height: 1.7;
 		color: var(--muted);
 		margin-top: 1.2rem;

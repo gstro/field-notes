@@ -23,40 +23,110 @@
 
 	const r = (nights: number, role?: string) =>
 		role === 'home' ? 11 : Math.min(4 + 2 * Math.sqrt(Math.max(nights, 1)), 20);
+
+	// Labels are sized in viewBox units, so a 1000-unit map squeezed into a phone
+	// rendered them at ~4px. --k scales them back to their token size on screen.
+	let width = $state(1000);
+	const k = $derived(1000 / Math.max(width, 1));
+
+	// Label priority when they collide: origin/anchor/home first, then by nights.
+	const order = cityIndex
+		.map((c, i) => ({ i, w: (c.role ? 1000 : 0) + c.nights }))
+		.sort((a, b) => b.w - a.w)
+		.map((o) => o.i);
+	let svg: SVGSVGElement;
+	let unlabelled = $state<string[]>([]);
+
+	// At phone widths full-size labels overlap: try each label on its usual side,
+	// then mirrored; if neither fits inside the map without overlapping a label
+	// already placed, hide it and name the city under the map instead.
+	function place() {
+		const labels = svg.querySelectorAll<SVGTextElement>('text.label');
+		const placed: DOMRect[] = [];
+		const hidden: number[] = [];
+		const hits = (b: DOMRect) =>
+			b.x < 0 ||
+			b.x + b.width > 1000 ||
+			b.y < 0 ||
+			placed.some(
+				(p) =>
+					b.x < p.x + p.width && p.x < b.x + b.width && b.y < p.y + p.height && p.y < b.y + b.height
+			);
+		for (const i of order) {
+			const el = labels[i];
+			if (!el) continue;
+			const c = cityIndex[i];
+			const dx = c.label?.dx ?? 12;
+			const anchor = c.label?.anchor ?? 'start';
+			const cx = px(c.coords.lng);
+			el.removeAttribute('visibility');
+			el.setAttribute('x', String(cx + dx));
+			el.setAttribute('text-anchor', anchor);
+			let b = el.getBBox();
+			if (hits(b)) {
+				el.setAttribute('x', String(cx - dx));
+				el.setAttribute('text-anchor', anchor === 'end' ? 'start' : 'end');
+				b = el.getBBox();
+			}
+			if (hits(b)) {
+				el.setAttribute('visibility', 'hidden');
+				hidden.push(i);
+			} else placed.push(b);
+		}
+		unlabelled = hidden.sort((x, y) => x - y).map((i) => cityIndex[i].name);
+	}
+	$effect(() => {
+		void k;
+		place();
+		document.fonts?.ready.then(place); // widths change once the mono webfont lands
+	});
 </script>
 
-<svg
-	viewBox="0 0 1000 600"
-	role="img"
-	aria-label="Route map: dot size shows nights per city; gold line is the western trip, orange the southern corridor, dashed the New Orleans spur."
->
-	<path class="route west" d={westPath} />
-	<path class="route nola" d={nolaPath} />
-	<path class="route south" d={southPath} />
-	{#each cityIndex as c}
-		<circle
-			class="dot"
-			class:anchor={c.role === 'anchor'}
-			class:home={c.role === 'home'}
-			cx={px(c.coords.lng)}
-			cy={py(c.coords.lat)}
-			r={r(c.nights, c.role)}
-		/>
-		<text
-			class="label"
-			class:major={c.role != null}
-			x={px(c.coords.lng) + (c.label?.dx ?? 12)}
-			y={py(c.coords.lat) + (c.label?.dy ?? -8)}
-			text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
-		>
-	{/each}
-</svg>
+<div bind:clientWidth={width}>
+	<svg
+		bind:this={svg}
+		style="--k: {k}"
+		viewBox="0 0 1000 600"
+		role="img"
+		aria-label="Route map: dot size shows nights per city; gold line is the western trip, orange the southern corridor, dashed the New Orleans spur."
+	>
+		<path class="route west" d={westPath} />
+		<path class="route nola" d={nolaPath} />
+		<path class="route south" d={southPath} />
+		{#each cityIndex as c}
+			<circle
+				class="dot"
+				class:anchor={c.role === 'anchor'}
+				class:home={c.role === 'home'}
+				cx={px(c.coords.lng)}
+				cy={py(c.coords.lat)}
+				r={r(c.nights, c.role)}><title>{c.name}</title></circle
+			>
+			<text
+				class="label"
+				class:major={c.role != null}
+				x={px(c.coords.lng) + (c.label?.dx ?? 12)}
+				y={py(c.coords.lat) + (c.label?.dy ?? -8)}
+				text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
+			>
+		{/each}
+	</svg>
+	{#if unlabelled.length}
+		<p class="unlabelled">Also on the map, too close to label: {unlabelled.join(', ')}</p>
+	{/if}
+</div>
 
 <style>
 	svg {
 		width: 100%;
 		height: auto;
 		display: block;
+	}
+	.unlabelled {
+		margin: 0.5rem 0 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--muted);
 	}
 	.route {
 		fill: none;
@@ -128,17 +198,12 @@
 	}
 	.label {
 		font-family: var(--font-mono);
-		font-size: var(--text-sm);
+		font-size: calc(var(--text-xs) * var(--k, 1));
 		fill: var(--muted);
 		letter-spacing: 0.05em;
 	}
 	.label.major {
 		fill: var(--cream);
-		font-size: var(--text-sm);
-	}
-	@media (max-width: 600px) {
-		.label {
-			font-size: var(--text-2xs);
-		}
+		font-size: calc(var(--text-sm) * var(--k, 1));
 	}
 </style>

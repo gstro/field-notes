@@ -9,6 +9,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
+import { readRatings } from './ratings.ts';
 import { CATEGORIES, STATUS_META } from '../../setup/roadtrip/src/lib/registry.ts';
 
 const CITIES = new URL('../../setup/roadtrip/src/lib/data/cities/', import.meta.url);
@@ -16,9 +17,10 @@ const PAGE = new URL('./index.html', import.meta.url);
 const PORT = Number(process.env.PORT ?? 5180);
 
 // One card per venue name per city: a venue cross-listed in two categories is one
-// would-return answer, and import.ts writes it to every rec with that name.
+// would-return answer, and the ingest writes it to every rec with that name.
 function venues() {
 	const out = [];
+	const ratings = readRatings();
 	for (const f of readdirSync(CITIES).filter((f) => f.endsWith('.json')).sort()) {
 		const city = JSON.parse(readFileSync(new URL(f, CITIES), 'utf8'));
 		const seen = new Set<string>();
@@ -32,7 +34,7 @@ function venues() {
 				category: CATEGORIES[r.categoryNum]?.name ?? '',
 				status: STATUS_META[r.status]?.label ?? r.status,
 				note: r.note ?? '',
-				rating: r.rating ?? null
+				answer: ratings[city.id]?.[r.name] ?? null
 			});
 		}
 	}

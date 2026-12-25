@@ -25,6 +25,7 @@
 			.meta { color: var(--muted); margin: 0 0 12px; }
 			.note { margin: 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 			.answer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+			#never { grid-column: 1 / -1; padding: 18px 8px; }
 			.minor { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 			button { font: inherit; border-radius: 14px; padding: 16px 8px; border: 2px solid var(--ink); background: transparent; color: var(--ink); touch-action: manipulation; }
 			.answer button { padding: 26px 8px; font-size: 1.15rem; font-weight: 600; }
@@ -55,6 +56,7 @@
 		<div class="answer">
 			<button id="no">Wouldn’t return</button>
 			<button id="yes">Would return</button>
+			<button id="never">Never went</button>
 		</div>
 		<div class="minor">
 			<button id="undo">Undo</button>
@@ -62,7 +64,7 @@
 			<button id="export">Export</button>
 		</div>
 		<script>
-			// answers: { "city|name": true | false | "skip" }; history: keys in answer order (for undo).
+			// answers: { "city|name": true | false | "never-went" | "skip" }; history: keys in answer order (for undo).
 			const KEY = 'would-return-v1';
 			const state = Object.assign({ answers: {}, history: [], city: null }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 			const save = () => localStorage.setItem(KEY, JSON.stringify(state));
@@ -70,8 +72,8 @@
 			const k = (v) => v.city + '|' + v.name;
 			let venues = [];
 
-			// Already rated in the city files (a previous import) = not asked again.
-			const open = (v) => v.rating === null && !(k(v) in state.answers);
+			// Already answered in data/ratings.json (a previous import) = not asked again.
+			const open = (v) => v.answer === null && !(k(v) in state.answers);
 			const inCity = (c) => venues.filter((v) => v.city === c);
 
 			function render() {
@@ -90,7 +92,7 @@
 				$('progress').textContent = `${all.length - queue.length}/${all.length}`;
 				$('current').hidden = !v;
 				$('done').hidden = !!v;
-				for (const id of ['yes', 'no', 'skip']) $(id).disabled = !v;
+				for (const id of ['yes', 'no', 'never', 'skip']) $(id).disabled = !v;
 				$('undo').disabled = !state.history.length;
 				if (v) {
 					$('name').textContent = v.name;
@@ -124,7 +126,7 @@
 			function exportRatings() {
 				const ratings = {};
 				for (const [key, value] of Object.entries(state.answers)) {
-					if (typeof value !== 'boolean') continue; // skips are not ratings
+					if (value === 'skip') continue; // not an answer
 					const [city, ...rest] = key.split('|');
 					(ratings[city] ??= {})[rest.join('|')] = value;
 				}
@@ -136,6 +138,7 @@
 
 			$('yes').onclick = () => answer(true);
 			$('no').onclick = () => answer(false);
+			$('never').onclick = () => answer('never-went');
 			$('skip').onclick = () => answer('skip');
 			$('undo').onclick = undo;
 			$('export').onclick = exportRatings;
@@ -148,7 +151,7 @@
 			};
 			document.addEventListener('keydown', (e) => {
 				if (e.target.tagName === 'SELECT') return;
-				({ y: () => answer(true), n: () => answer(false), s: () => answer('skip'), u: undo })[e.key]?.();
+				({ y: () => answer(true), n: () => answer(false), x: () => answer('never-went'), s: () => answer('skip'), u: undo })[e.key]?.();
 			});
 
 			fetch('/venues.json').then((r) => r.json()).then((data) => { venues = data; render(); });

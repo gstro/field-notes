@@ -35,13 +35,15 @@
 		.sort((a, b) => b.w - a.w)
 		.map((o) => o.i);
 	let svg: SVGSVGElement;
+	let unlabelled = $state<string[]>([]);
 
 	// At phone widths full-size labels overlap: try each label on its usual side,
 	// then mirrored; if neither fits inside the map without overlapping a label
-	// already placed, hide it (the dot keeps its <title>).
+	// already placed, hide it and name the city under the map instead.
 	function place() {
 		const labels = svg.querySelectorAll<SVGTextElement>('text.label');
 		const placed: DOMRect[] = [];
+		const hidden: number[] = [];
 		const hits = (b: DOMRect) =>
 			b.x < 0 ||
 			b.x + b.width > 1000 ||
@@ -66,9 +68,12 @@
 				el.setAttribute('text-anchor', anchor === 'end' ? 'start' : 'end');
 				b = el.getBBox();
 			}
-			if (hits(b)) el.setAttribute('visibility', 'hidden');
-			else placed.push(b);
+			if (hits(b)) {
+				el.setAttribute('visibility', 'hidden');
+				hidden.push(i);
+			} else placed.push(b);
 		}
+		unlabelled = hidden.sort((x, y) => x - y).map((i) => cityIndex[i].name);
 	}
 	$effect(() => {
 		void k;
@@ -106,6 +111,9 @@
 			>
 		{/each}
 	</svg>
+	{#if unlabelled.length}
+		<p class="unlabelled">Also on the map, too close to label: {unlabelled.join(', ')}</p>
+	{/if}
 </div>
 
 <style>
@@ -113,6 +121,12 @@
 		width: 100%;
 		height: auto;
 		display: block;
+	}
+	.unlabelled {
+		margin: 0.5rem 0 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--muted);
 	}
 	.route {
 		fill: none;

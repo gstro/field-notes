@@ -99,7 +99,7 @@
 		margin-top: 7px;
 	}
 	.mech {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		line-height: 1.6;
 		color: var(--cream);
 		opacity: 0.82;
@@ -125,7 +125,7 @@
 		color: var(--muted);
 	}
 	.p-list {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--muted);
 		margin-top: 5px;
 	}

@@ -1,17 +1,17 @@
 <script lang="ts">
-	import FragmentationCompare from '$lib/components/FragmentationCompare.svelte';
-	import CurationSlope from '$lib/components/CurationSlope.svelte';
-	import AdherenceCompare from '$lib/components/AdherenceCompare.svelte';
-	import ImprovisationShift from '$lib/components/ImprovisationShift.svelte';
-	import cityIndex from '$lib/data/cityIndex.json';
-	import adherence from '$lib/data/adherence.json';
-	import fragNotes from '$lib/data/fragmentation-notes.json';
-	import visited from '$lib/data/visited.json';
+	import FragmentationCompare from '#lib/components/FragmentationCompare.svelte';
+	import CurationSlope from '#lib/components/CurationSlope.svelte';
+	import AdherenceCompare from '#lib/components/AdherenceCompare.svelte';
+	import ImprovisationShift from '#lib/components/ImprovisationShift.svelte';
+	import cityIndex from '#lib/data/cityIndex.json';
+	import adherence from '#lib/data/adherence.json';
+	import fragNotes from '#lib/data/fragmentation-notes.json';
+	import visited from '#lib/data/visited.json';
 
 	// This page never touches a recommendation — it needs identity and population
 	// per city and nothing else, so it reads the derived rollup rather than the
 	// corpus.
-	import citySummary from '$lib/data/citySummary.json';
+	import citySummary from '#lib/data/citySummary.json';
 	const cities = citySummary.cities;
 
 	const notes = fragNotes.cities as Record<string, { kind: string; mechanism: string | null }>;
@@ -300,7 +300,7 @@
 		margin-top: 7px;
 	}
 	.p-note {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		line-height: 1.7;
 		color: var(--muted);
 		margin-top: 1.2rem;

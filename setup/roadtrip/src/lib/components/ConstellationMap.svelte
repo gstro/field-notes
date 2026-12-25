@@ -23,6 +23,16 @@
 
 	const r = (nights: number, role?: string) =>
 		role === 'home' ? 11 : Math.min(4 + 2 * Math.sqrt(Math.max(nights, 1)), 20);
+
+	// Phone stop numbers sit on the same side as the desktop label, just off the dot,
+	// except Dallas/Shreveport: their labels face each other, so the numbers would too.
+	const NUM_SIDE: Record<string, number> = { 'dallas-tx': -1, 'shreveport-la': 1 };
+	const numSide = (c: (typeof cityIndex)[number]) =>
+		NUM_SIDE[c.id] ?? { start: 1, end: -1 }[c.label?.anchor ?? 'start'] ?? 0;
+	const numX = (c: (typeof cityIndex)[number]) => {
+		const side = numSide(c);
+		return px(c.coords.lng) + side * (r(c.nights, c.role) + 6);
+	};
 </script>
 
 <svg
@@ -33,7 +43,7 @@
 	<path class="route west" d={westPath} />
 	<path class="route nola" d={nolaPath} />
 	<path class="route south" d={southPath} />
-	{#each cityIndex as c}
+	{#each cityIndex as c, i}
 		<circle
 			class="dot"
 			class:anchor={c.role === 'anchor'}
@@ -49,8 +59,22 @@
 			y={py(c.coords.lat) + (c.label?.dy ?? -8)}
 			text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
 		>
+		<text
+			class="num"
+			class:major={c.role != null}
+			x={numX(c)}
+			y={py(c.coords.lat) + 12 + Math.sign(c.label?.dy ?? -8) * 22}
+			text-anchor={['end', 'middle', 'start'][numSide(c) + 1]}>{i + 1}</text
+		>
 	{/each}
 </svg>
+
+<!-- Phones only: the names the map is too small to carry, keyed to its stop numbers. -->
+<ol class="key">
+	{#each cityIndex as c}
+		<li class:major={c.role != null}>{c.name}</li>
+	{/each}
+</ol>
 
 <style>
 	svg {
@@ -136,9 +160,42 @@
 		fill: var(--cream);
 		font-size: var(--text-sm);
 	}
+	.num,
+	.key {
+		display: none;
+	}
+	/* At phone width the 1000-unit viewBox renders at ~1/3 scale, so map text
+	   is sized ×3.6 in viewBox units to land near --text-ui on screen (≥10px
+	   down to a 320px viewport). Names move to the key below the map. */
 	@media (max-width: 600px) {
 		.label {
-			font-size: var(--text-2xs);
+			display: none;
+		}
+		.num {
+			display: inline;
+			font-family: var(--font-mono);
+			font-size: calc(var(--text-xs) * 3.6);
+			fill: var(--muted);
+			/* a halo in the page colour keeps numbers legible where they cross a route */
+			stroke: var(--dark);
+			stroke-width: 8;
+			paint-order: stroke;
+		}
+		.num.major {
+			fill: var(--cream);
+		}
+		.key {
+			display: block;
+			columns: 2;
+			margin: 0.75rem 0 0;
+			padding-left: 2.2em;
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			color: var(--muted);
+			letter-spacing: 0.05em;
+		}
+		.key .major {
+			color: var(--cream);
 		}
 	}
 </style>

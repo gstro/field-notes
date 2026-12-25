@@ -32,7 +32,7 @@ Full details in [`design/design.md`](design/design.md).
 
 ## The site
 
-**Stack:** SvelteKit 2.63 · Svelte 5 (runes mode) · Vite 8 · TypeScript · `adapter-static` with full prerendering. Deployed GitHub → Vercel (Hobby), photos via ImageKit. No backend, no CMS — **the database is Git**: all content is JSON in `src/lib/data/`.
+**Stack:** SvelteKit 3 · Svelte 5 (runes mode) · Vite 8 · TypeScript · `adapter-static` with full prerendering. Deployed GitHub → Vercel (Hobby), photos via ImageKit. No backend, no CMS — **the database is Git**: all content is JSON in `src/lib/data/`.
 
 ```bash
 cd setup/roadtrip

@@ -101,7 +101,7 @@
 		background: var(--blue);
 	}
 	.name {
-		font-size: 13.5px;
+		font-size: var(--text-md);
 		color: var(--cream);
 	}
 	.prov {

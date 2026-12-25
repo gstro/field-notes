@@ -293,7 +293,7 @@ D31's font-size change had to edit 77 declarations across 22 files, because ever
 
 **What stays raw:**
 - Display headings keep their one-off `rem`/`clamp()` sizes. A token per heading would add nothing.
-- 12.5px (9 uses), 13.5px (1) and 15px (2) have no token yet. Folding them into the nearest token would visibly change those spots, so that's a separate decision (manual-steps §8).
+- ~~12.5px (9 uses), 13.5px (1) and 15px (2) have no token yet.~~ Folded into the nearest token (Dec 2026): 15px→`--text-md`; the exact ties round **up**, as D31 did — 12.5px→`--text-ui`, 13.5px→`--text-md`.
 
 **Enforced, not just documented.** `scripts/check-type-scale.ts` runs as part of `npm run lint`, so CI runs it too. It fails on:
 - any px `font-size` below the 10px floor (D31);

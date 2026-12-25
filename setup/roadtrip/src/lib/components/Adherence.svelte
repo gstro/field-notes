@@ -1,5 +1,5 @@
 <script lang="ts">
-	import adherenceData from '$lib/data/adherence.json';
+	import adherenceData from '#lib/data/adherence.json';
 
 	let { cityId }: { cityId: string } = $props();
 

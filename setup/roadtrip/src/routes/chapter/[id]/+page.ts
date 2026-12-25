@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad, EntryGenerator } from './$types';
-import trips from '$lib/data/trips.json';
-import citySummary from '$lib/data/citySummary.json';
+import trips from '#lib/data/trips.json';
+import citySummary from '#lib/data/citySummary.json';
 
 // The page renders each stop's rec count and confirmed count — totals, never a
 // recommendation. It used to glob every city's full JSON to reach two numbers

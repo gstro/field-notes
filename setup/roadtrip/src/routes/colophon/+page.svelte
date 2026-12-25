@@ -1,12 +1,12 @@
 <script lang="ts">
-	import cityIndex from '$lib/data/cityIndex.json';
-	import trips from '$lib/data/trips.json';
-	import adherence from '$lib/data/adherence.json';
+	import cityIndex from '#lib/data/cityIndex.json';
+	import trips from '#lib/data/trips.json';
+	import adherence from '#lib/data/adherence.json';
 
 	// Counts, not content. Every figure below is a total over the corpus, so the
 	// page reads the derived per-city rollup rather than pulling all 787
 	// recommendations into the bundle to count them.
-	import citySummary from '$lib/data/citySummary.json';
+	import citySummary from '#lib/data/citySummary.json';
 	const cities = citySummary.cities;
 
 	// Every figure on this page is derived from committed data, never typed in.

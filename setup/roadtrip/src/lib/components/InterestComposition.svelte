@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { INTEREST_TAGS } from '$lib/registry';
-	import type { Recommendation } from '$lib/types';
+	import { INTEREST_TAGS } from '#lib/registry.ts';
+	import type { Recommendation } from '#lib/types.ts';
 
 	// What a city's guide is MADE OF, along the cross-cutting interest axis.
 	// This describes the guide's composition — not the city, and not where the

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Recommendation } from '$lib/types';
-	import { CATEGORIES, SOURCE_LABELS, STATUS_META } from '$lib/registry';
+	import type { Recommendation } from '#lib/types.ts';
+	import { CATEGORIES, SOURCE_LABELS, STATUS_META } from '#lib/registry.ts';
 	let { recommendations }: { recommendations: Recommendation[] } = $props();
 
 	const grouped = $derived(

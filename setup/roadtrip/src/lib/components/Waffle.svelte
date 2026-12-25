@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Recommendation } from '$lib/types';
+	import type { Recommendation } from '#lib/types.ts';
 	let {
 		recommendations,
 		isRetro = false

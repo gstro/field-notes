@@ -4,8 +4,8 @@
 	// All three describe the GUIDE's method, not a new claim about the world, so
 	// they render unconditionally per-field (D9) rather than needing the kind of
 	// editorial pass D23 held `population.note` back for.
-	import type { City } from '$lib/types';
-	import { CATEGORIES } from '$lib/registry';
+	import type { City } from '#lib/types.ts';
+	import { CATEGORIES } from '#lib/registry.ts';
 
 	let {
 		sources,

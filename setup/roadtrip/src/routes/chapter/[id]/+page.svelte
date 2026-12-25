@@ -1,9 +1,9 @@
 <script lang="ts">
-	import VisitedPlaces from '$lib/components/VisitedPlaces.svelte';
-	import cityIndex from '$lib/data/cityIndex.json';
-	import adherence from '$lib/data/adherence.json';
-	import visited from '$lib/data/visited.json';
-	import mapsMeta from '$lib/data/chapterMeta.json';
+	import VisitedPlaces from '#lib/components/VisitedPlaces.svelte';
+	import cityIndex from '#lib/data/cityIndex.json';
+	import adherence from '#lib/data/adherence.json';
+	import visited from '#lib/data/visited.json';
+	import mapsMeta from '#lib/data/chapterMeta.json';
 
 	let { data } = $props();
 	const trip = $derived(data.trip);

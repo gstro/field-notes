@@ -32,7 +32,7 @@ After changing a `.svelte` file, run `svelte-autofixer` on it. Verify UI changes
 
 ## Site architecture
 
-SvelteKit 2 / Svelte 5 (runes mode is **forced** via `vite.config.ts` — all config lives there, there is deliberately no `svelte.config.js`) / TypeScript / `adapter-static` with full prerender. No backend, no CMS: **the database is Git** — all content is JSON in `src/lib/data/`.
+SvelteKit 3 / Svelte 5 (runes mode is **forced** via `vite.config.ts` — all config lives there; Kit 3 no longer supports `svelte.config.js`) / TypeScript / `adapter-static` with full prerender. No backend, no CMS: **the database is Git** — all content is JSON in `src/lib/data/`.
 
 The data flow that takes multiple files to see:
 
@@ -42,7 +42,7 @@ The data flow that takes multiple files to see:
 - `src/lib/registry.ts` — display enums: the 10 guide categories, source labels, and status→chip-class mapping.
 - Cities in `cityIndex.json` with no `cities/*.json` file must render as non-linked "data pending" everywhere. This is load-bearing: the prerender crawler fails the build on links to unbuilt pages. Preserve this pattern on any new link surface.
 
-Design tokens are in `src/lib/tokens.css`, both colours and the `--text-*` type scale. Size small or UI text with the tokens, never raw px; `npm run lint` enforces this and the 10px floor (D31/D32). Components in `src/lib/components/` are all runes-mode.
+Design tokens are in `src/lib/tokens.css`, both colours and the `--text-*` type scale. Size small or UI text with the tokens, never raw px; `npm run lint` enforces this and the 10px floor (D31/D32). Components in `src/lib/components/` are all runes-mode. Import from `src/lib` through the `#lib/…` subpath alias in `package.json` `imports`, with the file extension (`#lib/types.ts`); Kit 3 removed `$lib`.
 
 ## Non-negotiable design rules
 

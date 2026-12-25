@@ -1,16 +1,16 @@
 <script lang="ts">
-	import Fingerprint from '$lib/components/Fingerprint.svelte';
-	import Waffle from '$lib/components/Waffle.svelte';
-	import RecommendationList from '$lib/components/RecommendationList.svelte';
-	import FragmentationBar from '$lib/components/FragmentationBar.svelte';
-	import FieldNotes from '$lib/components/FieldNotes.svelte';
-	import PopCulture from '$lib/components/PopCulture.svelte';
-	import GuideNotes from '$lib/components/GuideNotes.svelte';
-	import Adherence from '$lib/components/Adherence.svelte';
-	import InterestComposition from '$lib/components/InterestComposition.svelte';
-	import VisitedPlaces from '$lib/components/VisitedPlaces.svelte';
-	import cityIndex from '$lib/data/cityIndex.json';
-	import visited from '$lib/data/visited.json';
+	import Fingerprint from '#lib/components/Fingerprint.svelte';
+	import Waffle from '#lib/components/Waffle.svelte';
+	import RecommendationList from '#lib/components/RecommendationList.svelte';
+	import FragmentationBar from '#lib/components/FragmentationBar.svelte';
+	import FieldNotes from '#lib/components/FieldNotes.svelte';
+	import PopCulture from '#lib/components/PopCulture.svelte';
+	import GuideNotes from '#lib/components/GuideNotes.svelte';
+	import Adherence from '#lib/components/Adherence.svelte';
+	import InterestComposition from '#lib/components/InterestComposition.svelte';
+	import VisitedPlaces from '#lib/components/VisitedPlaces.svelte';
+	import cityIndex from '#lib/data/cityIndex.json';
+	import visited from '#lib/data/visited.json';
 
 	let { data } = $props();
 	const c = $derived(data.city);

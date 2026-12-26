@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Would you return?</title>
+		<style>
+			:root {
+				color-scheme: dark;
+				--bg: #16181d;
+				--card: #22252c;
+				--ink: #eceae4;
+				--muted: #a3a6ad;
+				font: 17px/1.4 system-ui, sans-serif;
+			}
+			* { box-sizing: border-box; }
+			body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100dvh; display: flex; flex-direction: column; padding: 16px; gap: 14px; }
+			header { display: flex; gap: 10px; align-items: center; }
+			select { flex: 1; font: inherit; padding: 10px; background: var(--card); color: var(--ink); border: 1px solid #444; border-radius: 10px; }
+			#progress { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+			main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+			.card { background: var(--card); border-radius: 16px; padding: 22px 20px; }
+			h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; }
+			.meta { color: var(--muted); margin: 0 0 12px; }
+			.note { margin: 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+			.answer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+			#never { grid-column: 1 / -1; padding: 18px 8px; }
+			.minor { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+			button { font: inherit; border-radius: 14px; padding: 16px 8px; border: 2px solid var(--ink); background: transparent; color: var(--ink); touch-action: manipulation; }
+			.answer button { padding: 26px 8px; font-size: 1.15rem; font-weight: 600; }
+			#yes { background: var(--ink); color: var(--bg); }
+			.minor button { border-color: #555; color: var(--muted); }
+			button:disabled { opacity: 0.35; }
+			button:focus-visible, select:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 2px; }
+			#done p { color: var(--muted); }
+		</style>
+	</head>
+	<body>
+		<header>
+			<select id="city" aria-label="City"></select>
+			<span id="progress" aria-live="polite"></span>
+		</header>
+		<main>
+			<div class="card" id="current">
+				<h1 id="name"></h1>
+				<p class="meta" id="meta"></p>
+				<p class="note" id="note"></p>
+			</div>
+			<div class="card" id="done" hidden>
+				<h1>City done</h1>
+				<p id="doneText"></p>
+				<button id="reviewSkipped">Review skipped</button>
+			</div>
+		</main>
+		<div class="answer">
+			<button id="no">Wouldn’t return</button>
+			<button id="yes">Would return</button>
+			<button id="never">Never went</button>
+		</div>
+		<div class="minor">
+			<button id="undo">Undo</button>
+			<button id="skip">Skip</button>
+			<button id="export">Export</button>
+		</div>
+		<script>
+			// answers: { "city|name": true | false | "never-went" | "skip" }; history: keys in answer order (for undo).
+			const KEY = 'would-return-v1';
+			const state = Object.assign({ answers: {}, history: [], city: null }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+			const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+			const $ = (id) => document.getElementById(id);
+			const k = (v) => v.city + '|' + v.name;
+			let venues = [];
+
+			// Already answered in data/ratings.json (a previous import) = not asked again.
+			const open = (v) => v.answer === null && !(k(v) in state.answers);
+			const inCity = (c) => venues.filter((v) => v.city === c);
+
+			function render() {
+				const sel = $('city');
+				const cities = [...new Map(venues.map((v) => [v.city, v.cityName]))];
+				sel.innerHTML = cities.map(([id, name]) => {
+					const left = inCity(id).filter(open).length;
+					return `<option value="${id}">${name} — ${left} left</option>`;
+				}).join('');
+				if (!state.city || !cities.some(([id]) => id === state.city)) state.city = (cities.find(([id]) => inCity(id).some(open)) || cities[0])[0];
+				sel.value = state.city;
+
+				const all = inCity(state.city);
+				const queue = all.filter(open);
+				const v = queue[0];
+				$('progress').textContent = `${all.length - queue.length}/${all.length}`;
+				$('current').hidden = !v;
+				$('done').hidden = !!v;
+				for (const id of ['yes', 'no', 'never', 'skip']) $(id).disabled = !v;
+				$('undo').disabled = !state.history.length;
+				if (v) {
+					$('name').textContent = v.name;
+					$('meta').textContent = [v.category, v.status].filter(Boolean).join(' · ');
+					$('note').textContent = v.note;
+				} else {
+					const skipped = all.filter((x) => state.answers[k(x)] === 'skip').length;
+					$('doneText').textContent = skipped ? `${skipped} skipped.` : 'Nothing skipped.';
+					$('reviewSkipped').hidden = !skipped;
+				}
+			}
+
+			function answer(value) {
+				const v = inCity(state.city).find(open);
+				if (!v) return;
+				state.answers[k(v)] = value;
+				state.history.push(k(v));
+				save();
+				render();
+			}
+
+			function undo() {
+				const last = state.history.pop();
+				if (last === undefined) return;
+				delete state.answers[last];
+				state.city = last.split('|')[0];
+				save();
+				render();
+			}
+
+			function exportRatings() {
+				const ratings = {};
+				for (const [key, value] of Object.entries(state.answers)) {
+					if (value === 'skip') continue; // not an answer
+					const [city, ...rest] = key.split('|');
+					(ratings[city] ??= {})[rest.join('|')] = value;
+				}
+				const blob = new Blob([JSON.stringify({ version: 1, ratings }, null, 2) + '\n'], { type: 'application/json' });
+				const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'ratings.json' });
+				a.click();
+				setTimeout(() => URL.revokeObjectURL(a.href), 10000); // revoking at once can cancel Safari's download
+			}
+
+			$('yes').onclick = () => answer(true);
+			$('no').onclick = () => answer(false);
+			$('never').onclick = () => answer('never-went');
+			$('skip').onclick = () => answer('skip');
+			$('undo').onclick = undo;
+			$('export').onclick = exportRatings;
+			$('city').onchange = (e) => { state.city = e.target.value; save(); render(); };
+			$('reviewSkipped').onclick = () => {
+				for (const v of inCity(state.city)) if (state.answers[k(v)] === 'skip') delete state.answers[k(v)];
+				state.history = state.history.filter((key) => key in state.answers);
+				save();
+				render();
+			};
+			document.addEventListener('keydown', (e) => {
+				if (e.target.tagName === 'SELECT') return;
+				({ y: () => answer(true), n: () => answer(false), x: () => answer('never-went'), s: () => answer('skip'), u: undo })[e.key]?.();
+			});
+
+			fetch('/venues.json').then((r) => r.json()).then((data) => { venues = data; render(); });
+		</script>
+	</body>
+</html>

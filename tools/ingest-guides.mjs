@@ -172,6 +172,28 @@ function applyOverrides(city) {
 	return city;
 }
 
+// Would-return answers (D18), written by tools/rate/import.ts and keyed
+// {cityId: {venue name: true | false | "never-went"}}. Kept outside the city files
+// because this script rewrites those. "never-went" is recorded so the rater won't
+// ask again; it is not a rating, so `rating` stays null.
+let RATINGS = {};
+try {
+	RATINGS = JSON.parse(readFileSync(join(ROOT, 'data/ratings.json'), 'utf8')).cities ?? {};
+} catch (err) {
+	if (err.code !== 'ENOENT') throw err; // a corrupt file must not read as "nothing rated"
+}
+
+function applyRatings(city) {
+	for (const [name, answer] of Object.entries(RATINGS[city.id] ?? {})) {
+		const recs = city.recommendations.filter((r) => r.name === name);
+		if (!recs.length) {
+			throw new Error(`ratings.json: ${city.id} has no recommendation named "${name}". Was it renamed in the guide?`);
+		}
+		if (typeof answer === 'boolean') for (const r of recs) r.rating = answer;
+	}
+	return city;
+}
+
 // Confirmed-visit evidence from tools/join-takeout.mjs, keyed {citySlug: {recId}}.
 // Optional: absent file just means no upgrades (the M3 behaviour).
 let ATTENDANCE = {};
@@ -472,7 +494,7 @@ function main() {
 		const cityIndexEntry = cityIndexById[cityId];
 		if (!cityIndexEntry) throw new Error(`${file}: cityIndex has no entry for "${cityId}"`);
 
-		const city = applyOverrides(transformCity(guide, cityIndexEntry));
+		const city = applyRatings(applyOverrides(transformCity(guide, cityIndexEntry)));
 		validateCity(city, guide.slug);
 		crossListedReport.push(...collectCrossListedReport(guide));
 		results.push({ cityId, city, guideSlug: guide.slug });

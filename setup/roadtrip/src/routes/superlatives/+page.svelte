@@ -1,5 +1,5 @@
 <script lang="ts">
-	import citySummary from '$lib/data/citySummary.json';
+	import citySummary from '#lib/data/citySummary.json';
 
 	// Same rule as the colophon: the figures stating why this page is empty are
 	// derived from the data, never typed. If ratings ever land, these move on

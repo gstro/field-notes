@@ -1,17 +1,17 @@
 <script lang="ts">
-	import ConstellationMap from '$lib/components/ConstellationMap.svelte';
-	import StatStrip from '$lib/components/StatStrip.svelte';
-	import trips from '$lib/data/trips.json';
-	import cityIndex from '$lib/data/cityIndex.json';
+	import ConstellationMap from '#lib/components/ConstellationMap.svelte';
+	import StatStrip from '#lib/components/StatStrip.svelte';
+	import trips from '#lib/data/trips.json';
+	import cityIndex from '#lib/data/cityIndex.json';
 	// Shared with /chapter/[id] so the blurbs cannot drift between the two.
-	import chapterMetaFile from '$lib/data/chapterMeta.json';
+	import chapterMetaFile from '#lib/data/chapterMeta.json';
 	const chapterMeta = chapterMetaFile.chapters as Record<string, { num: string; blurb: string }>;
 
 	// Ids only — this page needs to know WHICH cities are built (D10: unbuilt
 	// ones render as non-linked "data pending"), never their contents. Reading
 	// the summary instead of globbing the corpus keeps ~670KB of recommendation
 	// prose out of the bundle a first-time visitor downloads.
-	import citySummary from '$lib/data/citySummary.json';
+	import citySummary from '#lib/data/citySummary.json';
 	const built = new Set(citySummary.cities.map((c) => c.id));
 	const byId = Object.fromEntries(cityIndex.map((c) => [c.id, c]));
 

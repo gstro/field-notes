@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { City } from '$lib/types';
+	import type { City } from '#lib/types.ts';
 	let { popCulture }: { popCulture: City['popCulture'] } = $props();
 	const has = $derived(
 		popCulture.filmedHere.length + popCulture.bornHere.length > 0 || !!popCulture.correctionNote
@@ -47,7 +47,7 @@
 		font-weight: 500;
 	}
 	.note {
-		font-size: 12.5px;
+		font-size: var(--text-ui);
 		color: var(--muted);
 	}
 	.correction {

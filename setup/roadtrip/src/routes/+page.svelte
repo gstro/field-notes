@@ -94,20 +94,18 @@
 	<section class="teasers">
 		<h2 class="section-label">Deep Dives</h2>
 		<div class="teaser-grid">
-			<a class="teaser" href="/data"
-				><p class="t-title">The Data</p>
-				<p>
-					What curation changed, how closely each list was followed, and the fragmentation gap.
-				</p></a
-			>
-			<a class="teaser" href="/superlatives"
-				><p class="t-title">Superlatives</p>
-				<p>Best meal. Worst meal. The weirdest thing encountered anywhere.</p></a
-			>
-			<a class="teaser" href="/colophon"
-				><p class="t-title">Colophon</p>
-				<p>How this was reconstructed, what the numbers can bear, and what is missing.</p></a
-			>
+			<a class="teaser" href="/data">
+				<p class="t-title">The Data</p>
+				<p>What curation changed, how closely each list was followed, and the fragmentation gap.</p>
+			</a>
+			<a class="teaser" href="/superlatives">
+				<p class="t-title">Superlatives</p>
+				<p>Best meal. Worst meal. The weirdest thing encountered anywhere.</p>
+			</a>
+			<a class="teaser" href="/colophon">
+				<p class="t-title">Colophon</p>
+				<p>How this was reconstructed, what the numbers can bear, and what is missing.</p>
+			</a>
 		</div>
 	</section>
 </main>

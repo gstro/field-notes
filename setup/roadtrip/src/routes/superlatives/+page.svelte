@@ -35,11 +35,11 @@
 		<p>
 			Superlatives here are meant to come from a <b>binary would-return rating</b> on each
 			recommendation — keepers rather than rankings.
-			<b
-				>{rated === 0
+			<b>
+				{rated === 0
 					? `None of the ${recCount} recommendations carries one.`
-					: `${rated} of ${recCount} recommendations carry one.`}</b
-			>
+					: `${rated} of ${recCount} recommendations carry one.`}
+			</b>
 		</p>
 		<p>
 			Ratings are the one field on this site no export can supply. Location history proves where the
@@ -49,8 +49,10 @@
 		<p>
 			Earlier drafts did carry ratings. They had been invented to fill the layout, and were removed
 			once it became clear they were rendering as findings — the same correction logged on the <a
-				href="/colophon#revisions">colophon</a
-			>.
+				href="/colophon#revisions"
+			>
+				colophon
+			</a>.
 		</p>
 		<p class="pull">An empty page is the honest output of a reconstruction with a real gap.</p>
 	</section>

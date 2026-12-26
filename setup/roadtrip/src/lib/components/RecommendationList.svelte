@@ -23,9 +23,9 @@
 				<li class="rec">
 					<div class="rec-head">
 						<span class="name">{r.name}</span>
-						<span class="status {STATUS_META[r.status]?.cls}"
-							>{STATUS_META[r.status]?.label ?? r.status}</span
-						>
+						<span class="status {STATUS_META[r.status]?.cls}">
+							{STATUS_META[r.status]?.label ?? r.status}
+						</span>
 					</div>
 					<p class="meta">
 						{#if r.estCost}{r.estCost}{/if}
@@ -38,9 +38,9 @@
 					<p class="sources">
 						{#each r.source.citedFrom as c}
 							{#if c.url && c.source !== 'local-tip' && c.source !== 'self'}
-								<a class="src" href={c.url} rel="noopener"
-									>{c.label ?? SOURCE_LABELS[c.source] ?? c.source}</a
-								>
+								<a class="src" href={c.url} rel="noopener">
+									{c.label ?? SOURCE_LABELS[c.source] ?? c.source}
+								</a>
 							{:else}
 								<span class="src">{c.label ?? SOURCE_LABELS[c.source] ?? c.source}</span>
 							{/if}

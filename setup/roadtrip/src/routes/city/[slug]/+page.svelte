@@ -180,14 +180,14 @@
 	</section>
 
 	<nav class="city-nav">
-		{#if prev && data.builtIds.includes(prev.id)}<a href="/city/{prev.id}"
-				>← {prev.name}, {prev.state}</a
-			>
+		{#if prev && data.builtIds.includes(prev.id)}<a href="/city/{prev.id}">
+				← {prev.name}, {prev.state}
+			</a>
 		{:else if prev}<span class="pending">← {prev.name} · data pending</span>{:else}<span
 			></span>{/if}
-		{#if next && data.builtIds.includes(next.id)}<a href="/city/{next.id}"
-				>{next.name}, {next.state} →</a
-			>
+		{#if next && data.builtIds.includes(next.id)}<a href="/city/{next.id}">
+				{next.name}, {next.state} →
+			</a>
 		{:else if next}<span class="pending">{next.name} · data pending →</span>{/if}
 	</nav>
 </main>

@@ -47,8 +47,10 @@
 			class:major={c.role != null}
 			x={px(c.coords.lng) + (c.label?.dx ?? 12)}
 			y={py(c.coords.lat) + (c.label?.dy ?? -8)}
-			text-anchor={c.label?.anchor ?? 'start'}>{c.name}</text
+			text-anchor={c.label?.anchor ?? 'start'}
 		>
+			{c.name}
+		</text>
 	{/each}
 </svg>
 

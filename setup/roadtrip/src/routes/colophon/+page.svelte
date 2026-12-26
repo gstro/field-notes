@@ -70,8 +70,10 @@
 		<p>
 			This was not the original design — earlier drafts rendered placeholder values as though they
 			were findings. Material changes to how the site reports its data are listed under <a
-				href="#revisions">Revisions</a
-			>.
+				href="#revisions"
+			>
+				Revisions
+			</a>.
 		</p>
 	</section>
 
@@ -135,9 +137,9 @@
 				<dt>Visit counts are floors, not rates</dt>
 				<dd>
 					The public export truncates each city to its top ~8–14 places: 151 entries against 1,102
-					distinct destinations navigated to. A match proves a visit; <b
-						>a non-match proves nothing.</b
-					>
+					distinct destinations navigated to. A match proves a visit; <b>
+						a non-match proves nothing.
+					</b>
 					{confirmed} of {recCount} recommendations are confirmed visited, and {unknown} have no record
 					either way. Hence “≥” on every city page, and a distinct “visit unknown” state that is deliberately
 					not the same as “skipped”.
@@ -155,9 +157,9 @@
 				<dd>
 					The export carries no per-item save timestamps, and the lists were edited during the
 					trips. A place saved before leaving cannot be separated from one saved while standing in
-					it. This is why the overlap between the guides and the self-made lists is computed but <b
-						>not published</b
-					> — it would read as a stronger claim than the data supports.
+					it. This is why the overlap between the guides and the self-made lists is computed but <b>
+						not published
+					</b> — it would read as a stronger claim than the data supports.
 				</dd>
 			</div>
 			<div>

@@ -129,9 +129,9 @@
 					<span class="marker" aria-hidden="true"></span>
 					<div class="s-body">
 						<p class="s-name">
-							{#if s.built}<a href="/city/{s.id}">{s.name}</a>{:else}<span class="pend"
-									>{s.name}</span
-								>{/if}<span class="s-state">{s.state}</span>
+							{#if s.built}<a href="/city/{s.id}">{s.name}</a>{:else}<span class="pend">
+									{s.name}
+								</span>{/if}<span class="s-state">{s.state}</span>
 						</p>
 						<p class="s-meta">
 							{#if s.role}<span class="role">{s.role}</span>{/if}
@@ -166,9 +166,9 @@
 				<!-- "—" rather than "≥0" when nothing is confirmed, matching the city
 				     page: a floor of zero is not a measurement worth printing as one. -->
 				{#if recs}<div class="fig">
-						<span class="n"
-							>{#if confirmed}≥{confirmed}{:else}—{/if}</span
-						><span class="l">Confirmed visited</span>
+						<span class="n">
+							{#if confirmed}≥{confirmed}{:else}—{/if}
+						</span><span class="l">Confirmed visited</span>
 					</div>{/if}
 				{#if places.length}<div class="fig">
 						<span class="n">{places.length}</span><span class="l">Places navigated to</span>
@@ -227,9 +227,9 @@
 			<ul class="adh">
 				{#each adh as x}
 					<li>
-						<span class="a-city">{x.name}</span><span class="a-v"
-							>{x.a.listConversionPct.toFixed(1)}% of the list</span
-						><span class="a-v">{x.a.visitsThatWereOnListPct.toFixed(1)}% of visits</span>
+						<span class="a-city">{x.name}</span><span class="a-v">
+							{x.a.listConversionPct.toFixed(1)}% of the list
+						</span><span class="a-v">{x.a.visitsThatWereOnListPct.toFixed(1)}% of visits</span>
 					</li>
 				{/each}
 			</ul>

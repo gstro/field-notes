@@ -19,9 +19,9 @@
 		<div class="item">
 			<!-- {' '} — Svelte trims a bare leading space inside the block -->
 			<p class="title">
-				{f.title}{#if f.year}{' '}({f.year}){/if}{#if f.locationVisited}<span class="pilgrim"
-						>Visited</span
-					>{/if}
+				{f.title}{#if f.year}{' '}({f.year}){/if}{#if f.locationVisited}<span class="pilgrim">
+						Visited
+					</span>{/if}
 			</p>
 			{#if f.visitNote}<p class="note">{f.visitNote}</p>{/if}
 		</div>
